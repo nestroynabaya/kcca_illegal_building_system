@@ -2,26 +2,43 @@
 {% block title %}Report an Illegal Building Development \u2013 Illegal Building Complaint System{% endblock %}
 
 {% block content %}
+<style>
+.ksirs-hero{
+    position:relative;
+    overflow:hidden;
+
+    min-height:75vh;
+
+    display:flex;
+    align-items:center;
+
+    background:
+        linear-gradient(
+            rgba(15,23,42,.80),
+            rgba(15,23,42,.88)
+        ),
+        url('https://gsgs.network/app/uploads/2025/08/kcca-data-1068x557-1.png');
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    color:white;
+}
+</style>
 <section class="ksirs-hero py-5">
     <div class="container py-4">
         <div class="row align-items-center">
             <div class="col-lg-8">
                 <p class="ksirs-step-eyebrow mb-2">Kampala Capital City Authority</p>
-                <h1 class="display-5 fw-bold">See something being built that shouldn't be?</h1>
-                <p class="lead mt-3" style="max-width: 560px;">
-                    Report suspected illegal or non-compliant building developments directly to the
-                    Building Control Section. No account needed \u2013 you'll get a reference number to
-                    track progress right after you submit.
-                </p>
+                <h1 class="display-5 fw-bold">Report Illegal Building developments.</h1>
                 <a href="{% url 'complaints:report' %}" class="btn btn-gold btn-lg mt-3 px-4">Report an Issue</a>
                 <a href="{% url 'complaints:track' %}" class="btn btn-gold btn-lg mt-3 px-4">Track a Complaint</a>
             </div>
         </div>
     
-        <div class="alert alert-light border mt-5 mb-0">
-            <strong>What we handle:</strong> unauthorized construction, building beyond approved plans,
-            illegal outdoor advertising/hoarding, unauthorized land subdivision, and demolition or
-            excavation without a permit. For other KCCA services, please contact the relevant directorate.
+        <br><div>
+            Unauthorized construction, building beyond approved plans, for other KCCA services, please contact the relevant directorate.
         </div>
     </div>
 </section>
