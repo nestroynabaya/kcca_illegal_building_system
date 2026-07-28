@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}My Queue \u2013 Illegal Building Complaint System{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <p class="ksirs-step-eyebrow">Supervisor, Building Control</p>
+    <h1 class="h3 fw-bold mb-4">My Queue</h1>
+
+    <div class="table-responsive ksirs-card">
+        <table class="table table-hover mb-0 align-middle">
+            <thead>
+                <tr><th>Reference</th><th>Category</th><th>Planner</th><th>Stage</th><th>Submitted</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for complaint in complaints %}
+                <tr>
+                    <td class="ksirs-ref-number">{{ complaint.reference_number }}</td>
+                    <td>{{ complaint.category }}</td>
+                    <td>{{ complaint.assigned_officer }}</td>
+                    <td><span class="badge bg-secondary">{{ complaint.get_status_display }}</span></td>
+                    <td>{{ complaint.created_at|date:"d M Y" }}</td>
+                    <td>
+                        {% if complaint.status == "go_ahead_given" %}
+                            <a href="{% url 'approvals:final_approval' complaint.pk %}" class="btn btn-sm btn-primary">Give Final Approval</a>
+                        {% else %}
+                            <a href="{% url 'approvals:send_to_director' complaint.pk %}" class="btn btn-sm btn-gold">Send to Director</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="text-center text-muted py-4">Nothing in your queue right now.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

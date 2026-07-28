@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My Assigned Complaints \u2013 Illegal Building Complaint System{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <p class="ksirs-step-eyebrow">Physical Planner</p>
+    <h1 class="h3 fw-bold mb-4">My Assigned Complaints</h1>
+
+    <div class="table-responsive ksirs-card">
+        <table class="table table-hover mb-0 align-middle">
+            <thead>
+                <tr><th>Reference</th><th>Category</th><th>Location</th><th>Status</th><th>Submitted</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for complaint in complaints %}
+                <tr>
+                    <td class="ksirs-ref-number">{{ complaint.reference_number }}</td>
+                    <td>{{ complaint.category }}</td>
+                    <td>{{ complaint.location_description }}</td>
+                    <td><span class="badge bg-primary">{{ complaint.get_status_display }}</span></td>
+                    <td>{{ complaint.created_at|date:"d M Y" }}</td>
+                    <td><a href="{% url 'inspections:submit_recommendation' complaint.pk %}" class="btn btn-sm btn-primary">Review &amp; Recommend</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="text-center text-muted py-4">Nothing assigned to you right now.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

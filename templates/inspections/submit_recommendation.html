@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Review {{ complaint.reference_number }} \u2013 Illegal Building Complaint System{% endblock %}
+
+{% block content %}
+<section class="container py-5" style="max-width: 780px;">
+    <p class="ksirs-step-eyebrow">Physical Planner - Review</p>
+    <h1 class="h3 fw-bold mb-1">{{ complaint.reference_number }}</h1>
+    <span class="badge bg-primary mb-4">{{ complaint.get_status_display }}</span>
+
+    <div class="ksirs-card p-4 mb-4">
+        <dl class="row mb-0">
+            <dt class="col-sm-3 text-muted fw-normal">Category</dt><dd class="col-sm-9">{{ complaint.category }}</dd>
+            <dt class="col-sm-3 text-muted fw-normal">Division</dt><dd class="col-sm-9">{{ complaint.division }}</dd>
+            <dt class="col-sm-3 text-muted fw-normal">Location</dt><dd class="col-sm-9">{{ complaint.location_description }}</dd>
+            <dt class="col-sm-3 text-muted fw-normal">Description</dt><dd class="col-sm-9">{{ complaint.description }}</dd>
+            {% if complaint.attachments.all %}
+            <dt class="col-sm-3 text-muted fw-normal">Attachments</dt>
+            <dd class="col-sm-9">
+                {% for att in complaint.attachments.all %}<a href="{{ att.file.url }}" target="_blank">{{ att.get_attachment_type_display }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+            </dd>
+            {% endif %}
+        </dl>
+    </div>
+
+    <form method="post" class="ksirs-card p-4">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label fw-semibold">{{ form.findings.label }} <span class="text-danger">*</span></label>
+            {{ form.findings }}
+            {% for error in form.findings.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold">{{ form.recommendation.label }} <span class="text-danger">*</span></label>
+            {{ form.recommendation }}
+            {% for error in form.recommendation.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold">{{ form.recommendation_notes.label }}</label>
+            {{ form.recommendation_notes }}
+        </div>
+        <div class="mb-4">
+            <label class="form-label fw-semibold">{{ form.site_visit_date.label }}</label>
+            {{ form.site_visit_date }}
+        </div>
+        <button type="submit" class="btn btn-primary px-4">Send to Supervisor</button>
+        <a href="{% url 'inspections:my_queue' %}" class="btn btn-link">Back to my queue</a>
+    </form>
+</section>
+{% endblock %}

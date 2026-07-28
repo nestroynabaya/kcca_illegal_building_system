@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Final Approval \u2013 {{ complaint.reference_number }}{% endblock %}
+
+{% block content %}
+<section class="container py-5" style="max-width: 780px;">
+    <p class="ksirs-step-eyebrow">Supervisor - Final Approval</p>
+    <h1 class="h3 fw-bold mb-1">{{ complaint.reference_number }}</h1>
+    <span class="badge bg-success mb-4">{{ complaint.get_status_display }}</span>
+
+    {% if go_ahead %}
+    <div class="alert alert-success">
+        <strong>Director's go-ahead confirmed</strong> on {{ go_ahead.decided_at|date:"d M Y, H:i" }}
+        by {{ go_ahead.decided_by }}.
+        {% if go_ahead.decision_comments %}<br><em>{{ go_ahead.decision_comments }}</em>{% endif %}
+    </div>
+    {% endif %}
+
+    <div class="ksirs-card p-4 mb-4">
+        <h6 class="fw-semibold">Complaint</h6>
+        <dl class="row mb-3">
+            <dt class="col-sm-3 text-muted fw-normal">Category</dt><dd class="col-sm-9">{{ complaint.category }}</dd>
+            <dt class="col-sm-3 text-muted fw-normal">Division</dt><dd class="col-sm-9">{{ complaint.division }}</dd>
+            <dt class="col-sm-3 text-muted fw-normal">Location</dt><dd class="col-sm-9">{{ complaint.location_description }}</dd>
+            <dt class="col-sm-3 text-muted fw-normal">Description</dt><dd class="col-sm-9">{{ complaint.description }}</dd>
+            <dt class="col-sm-3 text-muted fw-normal">Submitted by</dt><dd class="col-sm-9">{{ complaint.citizen_name }} \u2013 {{ complaint.citizen_phone }} \u2013 {{ complaint.citizen_email }}</dd>
+            {% if complaint.attachments.all %}
+            <dt class="col-sm-3 text-muted fw-normal">Attachments</dt>
+            <dd class="col-sm-9">
+                {% for att in complaint.attachments.all %}<a href="{{ att.file.url }}" target="_blank">{{ att.get_attachment_type_display }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+            </dd>
+            {% endif %}
+        </dl>
+        {% if latest_report %}
+        <hr>
+        <h6 class="fw-semibold">Physical Planner's Recommendation</h6>
+        <dl class="row mb-0">
+            <dt class="col-sm-3 text-muted fw-normal">Planner</dt><dd class="col-sm-9">{{ latest_report.officer }}</dd>
+            <dt class="col-sm-3 text-muted fw-normal">Findings</dt><dd class="col-sm-9">{{ latest_report.findings }}</dd>
+            <dt class="col-sm-3 text-muted fw-normal">Recommendation</dt><dd class="col-sm-9"><strong>{{ latest_report.get_recommendation_display }}</strong></dd>
+            <dt class="col-sm-3 text-muted fw-normal">Notes</dt><dd class="col-sm-9">{{ latest_report.recommendation_notes|default:"-" }}</dd>
+        </dl>
+        {% endif %}
+    </div>
+
+    <form method="post" class="ksirs-card p-4">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label fw-semibold">{{ form.decision.label }} <span class="text-danger">*</span></label>
+            {{ form.decision }}
+            {% for error in form.decision.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold">{{ form.comments.label }}</label>
+            {{ form.comments }}
+        </div>
+        <div class="mb-4">
+            <label class="form-label fw-semibold">{{ form.citizen_message.label }}</label>
+            {{ form.citizen_message }}
+        </div>
+        <button type="submit" class="btn btn-primary px-4">Submit Decision</button>
+        <a href="{% url 'approvals:supervisor_queue' %}" class="btn btn-link">Back to queue</a>
+    </form>
+</section>
+{% endblock %}

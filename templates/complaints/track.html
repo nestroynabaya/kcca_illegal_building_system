@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Track a Complaint \u2013 Illegal Building Complaint System{% endblock %}
+
+{% block content %}
+<section class="container py-5" style="max-width: 640px;">
+    <p class="ksirs-step-eyebrow">Track a Complaint</p>
+    <h1 class="h2 fw-bold mb-4">Check your report's status</h1>
+
+    <form method="get" class="ksirs-card p-4 d-flex gap-2 flex-column flex-md-row mb-4">
+        {{ form.reference_number }}
+        <button type="submit" class="btn btn-primary px-4">Check Status</button>
+    </form>
+
+    {% if complaint %}
+        <div class="ksirs-card p-4">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <p class="text-muted small mb-1">Reference Number</p>
+                    <p class="ksirs-ref-number h5 fw-bold mb-0">{{ complaint.reference_number }}</p>
+                </div>
+                {% if complaint.status == "resolved" or complaint.status == "closed" %}
+                    <span class="badge bg-success fs-6 py-2 px-3">{{ complaint.get_status_display }}</span>
+                {% else %}
+                    <span class="badge bg-primary fs-6 py-2 px-3">{{ complaint.get_status_display }}</span>
+                {% endif %}
+            </div>
+            <dl class="row mb-0">
+                <dt class="col-sm-4 text-muted fw-normal">Division</dt>
+                <dd class="col-sm-8">{{ complaint.division }}</dd>
+                <dt class="col-sm-4 text-muted fw-normal">Location</dt>
+                <dd class="col-sm-8">{{ complaint.location_description }}</dd>
+                <dt class="col-sm-4 text-muted fw-normal">Submitted</dt>
+                <dd class="col-sm-8">{{ complaint.created_at|date:"d M Y, H:i" }}</dd>
+                <dt class="col-sm-4 text-muted fw-normal">Last updated</dt>
+                <dd class="col-sm-8">{{ complaint.updated_at|date:"d M Y, H:i" }}</dd>
+            </dl>
+
+            {% if complaint.status == "resolved" or complaint.status == "closed" %}
+                <hr>
+                {% if resolution_message %}
+                    <p class="fw-semibold mb-1">How this was resolved</p>
+                    <p class="mb-0">{{ resolution_message }}</p>
+                {% else %}
+                    <p class="text-muted mb-0">This report has been resolved.</p>
+                {% endif %}
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

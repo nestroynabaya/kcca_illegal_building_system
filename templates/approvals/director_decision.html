@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Review \u2013 {{ go_ahead_request.complaint.reference_number }}{% endblock %}
+
+{% block content %}
+<section class="container py-5" style="max-width: 780px;">
+    <p class="ksirs-step-eyebrow">Director - Review Request</p>
+    <h1 class="h3 fw-bold mb-1">{{ go_ahead_request.complaint.reference_number }}</h1>
+    <span class="badge bg-warning text-dark mb-4">Awaiting Your Go-Ahead</span>
+
+    <div class="ksirs-card p-4 mb-4">
+        <h6 class="fw-semibold">Complaint</h6>
+        <dl class="row mb-3">
+            <dt class="col-sm-3 text-muted fw-normal">Category</dt><dd class="col-sm-9">{{ go_ahead_request.complaint.category }}</dd>
+            <dt class="col-sm-3 text-muted fw-normal">Division</dt><dd class="col-sm-9">{{ go_ahead_request.complaint.division }}</dd>
+            <dt class="col-sm-3 text-muted fw-normal">Location</dt><dd class="col-sm-9">{{ go_ahead_request.complaint.location_description }}</dd>
+            <dt class="col-sm-3 text-muted fw-normal">Description</dt><dd class="col-sm-9">{{ go_ahead_request.complaint.description }}</dd>
+            <dt class="col-sm-3 text-muted fw-normal">Submitted by</dt><dd class="col-sm-9">{{ go_ahead_request.complaint.citizen_name }} \u2013 {{ go_ahead_request.complaint.citizen_phone }} \u2013 {{ go_ahead_request.complaint.citizen_email }}</dd>
+            {% if go_ahead_request.complaint.attachments.all %}
+            <dt class="col-sm-3 text-muted fw-normal">Attachments</dt>
+            <dd class="col-sm-9">
+                {% for att in go_ahead_request.complaint.attachments.all %}<a href="{{ att.file.url }}" target="_blank">{{ att.get_attachment_type_display }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+            </dd>
+            {% endif %}
+        </dl>
+
+        {% if latest_report %}
+        <hr>
+        <h6 class="fw-semibold">Physical Planner's Recommendation</h6>
+        <dl class="row mb-3">
+            <dt class="col-sm-3 text-muted fw-normal">Planner</dt><dd class="col-sm-9">{{ latest_report.officer }}</dd>
+            <dt class="col-sm-3 text-muted fw-normal">Findings</dt><dd class="col-sm-9">{{ latest_report.findings }}</dd>
+            <dt class="col-sm-3 text-muted fw-normal">Recommendation</dt><dd class="col-sm-9"><strong>{{ latest_report.get_recommendation_display }}</strong></dd>
+        </dl>
+        {% endif %}
+
+        <hr>
+        <h6 class="fw-semibold">Sent by Supervisor</h6>
+        <dl class="row mb-0">
+            <dt class="col-sm-3 text-muted fw-normal">Sent by</dt><dd class="col-sm-9">{{ go_ahead_request.sent_by }}</dd>
+            <dt class="col-sm-3 text-muted fw-normal">Note</dt><dd class="col-sm-9">{{ go_ahead_request.sent_notes|default:"-" }}</dd>
+        </dl>
+    </div>
+
+    <form method="post" class="ksirs-card p-4">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label fw-semibold">{{ form.decision.label }} <span class="text-danger">*</span></label>
+            {{ form.decision }}
+            {% for error in form.decision.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="mb-4">
+            <label class="form-label fw-semibold">{{ form.decision_comments.label }}</label>
+            {{ form.decision_comments }}
+            {% for error in form.decision_comments.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+        </div>
+        <button type="submit" class="btn btn-primary px-4">Submit Decision</button>
+        <a href="{% url 'approvals:director_queue' %}" class="btn btn-link">Back to queue</a>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Dashboard \u2013 Illegal Building Complaint System{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <p class="ksirs-step-eyebrow">Dashboard</p>
+            <h1 class="h3 fw-bold mb-0">Welcome, {{ request.user.get_full_name|default:request.user.username }}</h1>
+            <p class="text-muted mb-0">{{ request.user.get_role_display }}{% if request.user.division %} - {{ request.user.division }}{% endif %}</p>
+        </div>
+        <div class="ksirs-card px-4 py-3 text-center">
+            <div class="h2 fw-bold mb-0">{{ total_open }}</div>
+            <div class="text-muted small">Open complaints</div>
+        </div>
+    </div>
+
+    {% if request.user.role == "physical_planner" %}
+        <a href="{% url 'inspections:my_queue' %}" class="btn btn-gold mb-4">Go to My Assigned Complaints</a>
+    {% elif request.user.role == "supervisor" %}
+        <a href="{% url 'approvals:supervisor_queue' %}" class="btn btn-gold mb-4">Go to My Queue</a>
+    {% elif request.user.role == "director" %}
+        <a href="{% url 'approvals:director_queue' %}" class="btn btn-gold mb-4">Go to Requests Awaiting My Decision</a>
+    {% endif %}
+
+    <div class="table-responsive ksirs-card">
+        <table class="table table-hover mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th>Reference</th><th>Category</th><th>Division</th><th>Status</th><th>Submitted</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for complaint in complaints %}
+                <tr>
+                    <td class="ksirs-ref-number">{{ complaint.reference_number }}</td>
+                    <td>{{ complaint.category }}</td>
+                    <td>{{ complaint.division }}</td>
+                    <td><span class="badge bg-primary">{{ complaint.get_status_display }}</span></td>
+                    <td>{{ complaint.created_at|date:"d M Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center text-muted py-4">No complaints yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

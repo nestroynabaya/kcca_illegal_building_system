@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Report Submitted \u2013 Illegal Building Complaint System{% endblock %}
+
+{% block content %}
+<section class="container py-5" style="max-width: 640px;">
+    <div class="ksirs-card p-4 p-md-5 text-center">
+        <div class="mb-3" style="font-size: 2.5rem;">\u2705</div>
+        <h1 class="h3 fw-bold mb-2">Your report has been submitted</h1>
+        <p class="text-muted mb-4">Keep this reference number \u2013 you'll need it to track your report's progress.</p>
+
+        <div class="border rounded p-3 mb-4 d-flex align-items-center justify-content-center gap-3"
+             style="background: var(--kcca-gold-soft);">
+            <span class="h3 mb-0 ksirs-ref-number fw-bold" id="ref-number">{{ complaint.reference_number }}</span>
+            <button class="btn btn-sm btn-outline-dark" type="button" onclick="copyRef()">Copy</button>
+        </div>
+
+        <p class="text-muted small mb-4">
+            {% if complaint.citizen_phone or complaint.citizen_email %}
+                We'll send status updates to
+                {% if complaint.citizen_phone %}{{ complaint.citizen_phone }}{% endif %}
+                {% if complaint.citizen_phone and complaint.citizen_email %} and {% endif %}
+                {% if complaint.citizen_email %}{{ complaint.citizen_email }}{% endif %}.
+            {% else %}
+                You didn't leave contact details, so check back using your reference number below.
+            {% endif %}
+        </p>
+
+        <a href="{% url 'complaints:track' %}?reference_number={{ complaint.reference_number }}" class="btn btn-primary">Track this report</a>
+        <a href="{% url 'complaints:landing' %}" class="btn btn-link">Back to home</a>
+    </div>
+</section>
+
+<script>
+function copyRef() {
+    const text = document.getElementById('ref-number').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        event.target.innerText = 'Copied!';
+        setTimeout(() => { event.target.innerText = 'Copy'; }, 1500);
+    });
+}
+</script>
+{% endblock %}

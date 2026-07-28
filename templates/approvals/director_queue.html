@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Requests Awaiting My Decision \u2013 Illegal Building Complaint System{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <p class="ksirs-step-eyebrow">Director, Physical Planning</p>
+    <h1 class="h3 fw-bold mb-4">Requests Awaiting My Decision</h1>
+
+    <div class="table-responsive ksirs-card">
+        <table class="table table-hover mb-0 align-middle">
+            <thead>
+                <tr><th>Reference</th><th>Category</th><th>Sent By</th><th>Sent</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for req in requests %}
+                <tr>
+                    <td class="ksirs-ref-number">{{ req.complaint.reference_number }}</td>
+                    <td>{{ req.complaint.category }}</td>
+                    <td>{{ req.sent_by }}</td>
+                    <td>{{ req.sent_at|date:"d M Y, H:i" }}</td>
+                    <td><a href="{% url 'approvals:director_decision' req.pk %}" class="btn btn-sm btn-primary">Review</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center text-muted py-4">Nothing awaiting your decision right now.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

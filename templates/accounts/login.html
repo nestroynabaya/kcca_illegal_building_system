@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Staff Login \u2013 Illegal Building Complaint System{% endblock %}
+
+{% block content %}
+<section class="container py-5" style="max-width: 420px;">
+    <h1 class="h3 fw-bold mb-4 text-center">Staff Login</h1>
+    <form method="post" class="ksirs-card p-4">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" required autofocus>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+        </div>
+        {% if form.non_field_errors %}
+            <div class="text-danger small mb-3">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <button type="submit" class="btn btn-primary w-100">Log in</button>
+    </form>
+    <p class="text-muted small text-center mt-3">
+        This login is for KCCA Building Control staff only. Citizens do not need an account
+        to <a href="{% url 'complaints:report' %}">report an issue</a>.
+    </p>
+</section>
+{% endblock %}
