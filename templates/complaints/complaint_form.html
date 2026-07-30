@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Report an Issue \u2013 Illegal Building Complaint System{% endblock %}
+{% block title %}Report an Issue Illegal Building Complaint System{% endblock %}
 
 {% block content %}
 <section class="container py-5" style="max-width: 720px;">
@@ -25,12 +25,6 @@
         </div>
     </div><br>
 
-    <h1 class="h2 fw-bold mb-1">Tell us about the issue</h1>
-    <p class="text-muted mb-4">
-        All fields marked <span class="text-danger">*</span> are required, including your contact
-        details \u2013 we'll use them to send you status updates and, if needed, follow up with you.
-    </p>
-
     <form method="post" enctype="multipart/form-data" novalidate class="ksirs-card p-4 p-md-5">
         {% csrf_token %}
 
@@ -44,7 +38,7 @@
             <label class="form-label fw-semibold">{{ form.location_description.label }} <span class="text-danger">*</span></label>
             {{ form.location_description }}
             {% for error in form.location_description.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
-            <div class="form-text">Be as specific as you can \u2013 a landmark or plot number helps.</div>
+            <div class="form-text">Be as specific as possible.</div>
         </div>
 
         <div class="mb-3">
@@ -62,7 +56,7 @@
 
         <hr class="my-4">
         <p class="fw-semibold mb-1">Your contact details</p>
-        <p class="text-muted small mb-3">Required, so we can send you updates and reach you if needed.</p>
+        <p class="text-muted small mb-3">Required, so we can reach you if needed.</p>
 
         <div class="row g-3 mb-4">
             <div class="col-md-4">

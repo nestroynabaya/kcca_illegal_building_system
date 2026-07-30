@@ -26,6 +26,9 @@ class Command(BaseCommand):
 
         central = Division.objects.get(name="Central")
         kawempe = Division.objects.get(name="Kawempe")
+        rubaga = Division.objects.get(name="Rubaga")
+        makindye = Division.objects.get(name="Makindye")
+        nakawa = Division.objects.get(name="Nakawa")
 
         # Rubaga, Makindye, Nakawa intentionally left without a Physical
         # Planner in the demo seed, so you can see the "no planner available"
@@ -33,6 +36,9 @@ class Command(BaseCommand):
         demo_users = [
             ("planner_central", "Physical Planner (Central)", User.Role.PHYSICAL_PLANNER, central),
             ("planner_kawempe", "Physical Planner (Kawempe)", User.Role.PHYSICAL_PLANNER, kawempe),
+            ("planner_rubaga", "Physical Planner (Rubaga)", User.Role.PHYSICAL_PLANNER, rubaga),
+            ("planner_makindye", "Physical Planner (Makindye)", User.Role.PHYSICAL_PLANNER, makindye),
+            ("planner_nakawa", "Physical Planner (Nakawa)", User.Role.PHYSICAL_PLANNER, nakawa),
             ("supervisor1", "Supervisor, Building Control", User.Role.SUPERVISOR, None),  # covers all divisions
             ("director1", "Director, Physical Planning", User.Role.DIRECTOR, None),  # covers all divisions
         ]

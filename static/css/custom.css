@@ -51,7 +51,7 @@ main{
 ========================================================= */
 
 .ksirs-navbar{
-    background:rgba(15,23,42,.96);
+    background:rgba(66, 63, 63, 0.96);
     backdrop-filter:blur(10px);
     border-bottom:1px solid rgba(255,255,255,.08);
     position:sticky;
@@ -94,9 +94,14 @@ main{
 
     background:
         linear-gradient(
-            rgba(15,23,42,.88),
-            rgba(15,23,42,.92)
-        );
+            rgba(18, 18, 19, 0.8),
+            rgba(15,23,42,.88)
+        ),
+        url('https://gsgs.network/app/uploads/2025/08/kcca-data-1068x557-1.png');
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
 
     color:white;
 }
@@ -114,7 +119,7 @@ main{
     background:
         radial-gradient(
             circle,
-            rgba(245,158,11,.15),
+            rgba(41, 30, 18, 0.15),
             transparent 70%
         );
 

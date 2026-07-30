@@ -9,7 +9,7 @@ DEFAULT_CATEGORY_NAME = "Illegal Building Development (General Report)"
 
 def get_default_category():
     """
-    Citizens no longer select a category on the form - every report is
+    Citizens no longer select a category on the form, every report is
     auto-classified under a single default category. Staff can still see
     and, in a future slice, reclassify it during review if needed.
     """
